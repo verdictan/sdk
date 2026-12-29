@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Version>0.1.0</Version>
+    <Authors>Verdictan</Authors>
+    <Description>Verdictan gateway and control-plane API client for csharp</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <RepositoryUrl>https://github.com/verdictan/sdk</RepositoryUrl>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+</Project>

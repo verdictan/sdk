@@ -21,6 +21,33 @@ Each example uses the local test server and test credentials.
 | C11 | Include `c/verdictan.h`. Link `.build/libverdictan.a` and libcurl. | [C](tests/client.c) |
 | C++17 | Include `cpp/verdictan.hpp`. Keep the adjacent `c/` directory. Link the same libraries as for C. | [C++](tests/client.cpp) |
 
+## Packages for ten additional languages
+
+Use the source links until a version is available in the registry.
+The package names in this table identify the intended registry entries.
+
+| Language | Registry | Package | Example |
+| --- | --- | --- | --- |
+| [C#](csharp/) | NuGet | `Verdictan.Client` | [C#](tests/csharp/Program.cs) |
+| [F#](fsharp/) | NuGet | `Verdictan.FSharp` | [F#](tests/fsharp/Program.fs) |
+| [Visual Basic .NET](visualbasic/) | NuGet | `Verdictan.VisualBasic` | [Visual Basic](tests/visualbasic/Program.vb) |
+| [Kotlin](kotlin/) | Maven Central | `io.github.verdictan:verdictan-kotlin` | [Kotlin](kotlin/src/test/kotlin/Smoke.kt) |
+| [Scala 2.13](scala/) | Maven Central | `io.github.verdictan:verdictan-scala_2.13` | [Scala](scala/src/test/scala/Smoke.scala) |
+| [Clojure](clojure/) | Clojars | `org.clojars.verdictan/verdictan-clojure` | [Clojure](tests/client.clj) |
+| [Dart](dart/) | pub.dev | `verdictan` | [Dart](dart/example/client.dart) |
+| [PHP](php/) | Packagist | `verdictan/client` | [PHP](tests/client.php) |
+| [Julia](julia/) | Julia General | `Verdictan` | [Julia](tests/client.jl) |
+| [Objective-C](objectivec/) | CocoaPods | `Verdictan` | [Objective-C](tests/client.m) |
+
+### Use the source
+
+- For .NET 8, add the project for your language with `dotnet add reference`. Keep the adjacent C# project for F# and Visual Basic.
+- For Kotlin, Scala and Clojure, run `make jvm-build` with Maven and JDK 17 or later. This installs the Java client and its bindings in your local Maven repository. Use version `0.1.0`.
+- For Dart, follow the [Git installation instructions](dart/README.md). Call `close()` after the last request.
+- For PHP 8.2 or later, install the curl extension. Run `composer install` in the SDK repository. Load `vendor/autoload.php`.
+- For Julia 1.10 or later, run `import Pkg; Pkg.develop(path="julia")` from the SDK repository in your project environment.
+- For Objective-C, add `pod 'Verdictan', :path => '/path/to/sdk'` to your Podfile. Use the directory that contains `Verdictan.podspec`.
+
 ## Connect to Verdictan
 
 1. Set `VERDICTAN_API_URL` to the [API URL for your region](https://verdictan.com/docs/api/).
@@ -87,13 +114,18 @@ Check the HTTP status before you decode the body. The client returns redirects a
 
 ## Run the local tests
 
-Install the tools in the table and the libcurl development files.
+For the first eleven clients, install the tools in the first table and the libcurl development files.
 Run these commands from the directory that contains this file.
 
 ```sh
 npm ci --prefix typescript
 make test
 ```
+
+For the other ten clients, use macOS with the Xcode command line tools, Python 3, Ruby, .NET 8, JDK 17 or later, Maven, Dart 3.3 or later, PHP, Composer and Julia.
+Run `make extended-test` to build and test these clients.
+Run `make extended-package` to include their distribution files in `.build/packages/`.
+Run `make package-all` to build and test all 21 clients and prepare the local packages.
 
 The test server checks authorization, paths, query parameters, JSON bodies, redirects and error responses.
 The tests do not require a Verdictan account or a model provider.

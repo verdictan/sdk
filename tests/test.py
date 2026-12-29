@@ -5,6 +5,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 import subprocess
 import threading
+import sys
 
 clients = {
     "Rust": ["rust/target/debug/examples/client"],
@@ -16,6 +17,19 @@ clients = {
     "Groovy": ["groovy", "-cp", ".build/verdictan-groovy.jar", "tests/client.groovy"],
     **{lang: [".build/client-" + lang] for lang in ("go", "c", "cpp", "swift")},
 }
+if "--extended" in sys.argv:
+    clients = {
+        **{lang: ["dotnet", f"tests/{lang}/bin/Release/net8.0/Smoke.dll"]
+           for lang in ("csharp", "fsharp", "visualbasic")},
+        **{lang: ["java", "-cp", f"{lang}/target/classes:{lang}/target/test-classes:{lang}/target/dependency/*", *main]
+           for lang, main in [("kotlin", ["SmokeKt"]), ("scala", ["Smoke"]),
+                              ("clojure", ["clojure.main", "tests/client.clj"])]},
+        "Dart": ["dart", "dart/example/client.dart"],
+        "PHP": ["php", "tests/client.php"],
+        "Julia": ["julia", "--project=julia", "tests/client.jl"],
+        "Objective-C": [".build/client-objc"],
+    }
+
 payload = '{"model":"café","stream":false}'
 paths = ["agents", "gateways", "teams", "policies", "models", "chat/completions",
          "responses", "agents?limit=1"]

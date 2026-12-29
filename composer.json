@@ -1,0 +1,7 @@
+{
+    "name": "verdictan/client",
+    "description": "Verdictan gateway and control-plane API client",
+    "license": "MIT",
+    "require": { "php": ">=8.2", "ext-curl": "*" },
+    "autoload": { "psr-4": { "Verdictan\\": "php/src/" } }
+}

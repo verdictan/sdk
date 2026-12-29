@@ -45,3 +45,4 @@ rust-package: rust-test
 	mkdir -p .build/packages
 	cargo package --manifest-path rust/Cargo.toml --locked
 	cp rust/target/package/verdictan-0.1.0.crate .build/packages/
+include extended.mk
