@@ -1,17 +1,17 @@
 {
   "name": "verdictan",
-  "url": "https://github.com/verdictan/sdk",
+  "url": "https://github.com/verdictan/sdk/tree/main/haxe",
   "license": "MIT",
   "tags": [
     "js",
     "nodejs",
     "api"
   ],
-  "description": "Verdictan gateway and API client for Node.js",
+  "description": "Verdictan gateway and API client for Node.js. Install @verdictan.com/javascript with npm.",
   "version": "0.1.0",
   "classPath": "src/",
   "contributors": [
-    "verdictan"
+    "helloverdictan"
   ],
   "releasenote": "Initial client for the gateway and API."
 }
