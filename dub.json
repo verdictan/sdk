@@ -1,0 +1,20 @@
+{
+  "name": "verdictan",
+  "description": "Verdictan gateway and API client. Requires libcurl and the Verdictan native HTTP library.",
+  "authors": [
+    "Verdictan"
+  ],
+  "license": "MIT",
+  "targetType": "library",
+  "libs": [
+    "verdictan_http",
+    "curl"
+  ],
+  "homepage": "https://github.com/verdictan/sdk",
+  "sourcePaths": [
+    "d/source"
+  ],
+  "importPaths": [
+    "d/source"
+  ]
+}
