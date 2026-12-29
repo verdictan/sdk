@@ -1,0 +1,17 @@
+{
+  "name": "verdictan",
+  "url": "https://github.com/verdictan/sdk",
+  "license": "MIT",
+  "tags": [
+    "js",
+    "nodejs",
+    "api"
+  ],
+  "description": "Verdictan gateway and API client for Node.js",
+  "version": "0.1.0",
+  "classPath": "src/",
+  "contributors": [
+    "verdictan"
+  ],
+  "releasenote": "Initial client for the gateway and API."
+}

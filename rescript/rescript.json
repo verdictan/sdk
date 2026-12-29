@@ -1,0 +1,6 @@
+{
+  "name": "@verdictan/rescript",
+  "sources": ["src", {"dir": "test", "type": "dev"}],
+  "package-specs": {"module": "commonjs", "in-source": true},
+  "suffix": ".bs.js"
+}

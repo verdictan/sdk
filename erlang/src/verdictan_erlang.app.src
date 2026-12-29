@@ -1,0 +1,8 @@
+{application, verdictan_erlang, [
+    {description, "Verdictan gateway and API client"},
+    {vsn, "0.1.0"},
+    {modules, []},
+    {applications, [kernel, stdlib, inets, ssl]},
+    {licenses, ["MIT"]},
+    {links, [{"GitHub", "https://github.com/verdictan/sdk"}]}
+]}.

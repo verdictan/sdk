@@ -1,0 +1,25 @@
+{
+  "name": "@verdictan/rescript",
+  "version": "0.1.0",
+  "description": "Verdictan gateway and API client for rescript",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/verdictan/sdk.git",
+    "directory": "rescript"
+  },
+  "main": "src/Verdictan.res",
+  "files": [
+    "src/Verdictan.res",
+    "rescript.json"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@verdictan/javascript": "0.1.0"
+  }
+}

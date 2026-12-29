@@ -1,0 +1,13 @@
+{
+  "name": "verdictan",
+  "description": "Verdictan gateway and control-plane API client",
+  "authors": [
+    "Verdictan"
+  ],
+  "license": "MIT",
+  "targetType": "library",
+  "libs": [
+    "verdictan_http",
+    "curl"
+  ]
+}

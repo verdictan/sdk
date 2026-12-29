@@ -1,0 +1,25 @@
+{
+  "name": "@verdictan/livescript",
+  "version": "0.1.0",
+  "description": "Verdictan gateway and API client for livescript",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/verdictan/sdk.git",
+    "directory": "livescript"
+  },
+  "main": "client.ls",
+  "files": [
+    "client.ls"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@verdictan/javascript": "0.1.0",
+    "livescript": "^1.6.0"
+  }
+}

@@ -30,6 +30,11 @@ if "--extended" in sys.argv:
         "Objective-C": [".build/client-objc"],
     }
 
+if "--more" in sys.argv:
+    registry = json.loads(Path("tests/more/clients.json").read_text())
+    selected = sys.argv[sys.argv.index("--more") + 1:] or registry
+    clients = {name: registry[name] for name in selected}
+
 payload = '{"model":"café","stream":false}'
 paths = ["agents", "gateways", "teams", "policies", "models", "chat/completions",
          "responses", "agents?limit=1"]
@@ -74,7 +79,7 @@ class Handler(BaseHTTPRequestHandler):
         pass
 
 
-env = dict(os.environ, PYTHONPATH="python", NO_PROXY="127.0.0.1", no_proxy="127.0.0.1")
+env = dict(os.environ, PYTHONPATH=os.pathsep.join(["python", ".build/clients"]), NO_PROXY="127.0.0.1", no_proxy="127.0.0.1")
 with HTTPServer(("127.0.0.1", 0), Handler) as server:
     threading.Thread(target=server.serve_forever, daemon=True).start()
     url = f"http://127.0.0.1:{server.server_port}"

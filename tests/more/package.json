@@ -1,0 +1,9 @@
+{
+  "private": true,
+  "dependencies": {
+    "coffeescript": "^2.7.1",
+    "livescript": "^1.6.0",
+    "nbb": "^1.6.215",
+    "rescript": "^11.1.4"
+  }
+}

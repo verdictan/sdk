@@ -14,3 +14,11 @@ node_modules/
 
 /dart/pubspec.lock
 /vendor/
+/rescript/lib/
+*.bs.js
+*.beam
+*.o
+*.mod
+/cython/build/
+/hy/build/
+/cython/verdictan_cython/client.c

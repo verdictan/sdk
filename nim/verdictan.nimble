@@ -1,0 +1,6 @@
+version = "0.1.0"
+author = "Verdictan"
+description = "Verdictan gateway and API client"
+license = "MIT"
+srcDir = "src"
+requires "nim >= 1.6.0"

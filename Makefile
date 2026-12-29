@@ -30,7 +30,7 @@ package: test rust-package
 	cd .build/perl && rm -f Verdictan-0.1.0.tar.gz && perl Makefile.PL && $(MAKE) dist && cp Verdictan-0.1.0.tar.gz ../packages/
 	cp .build/verdictan.jar .build/packages/verdictan-0.1.0.jar
 	cp .build/verdictan-groovy.jar .build/packages/verdictan-groovy-0.1.0.jar
-	COPYFILE_DISABLE=1 tar -czf .build/packages/verdictan-native-0.1.0.tar.gz LICENSE c/verdictan.c c/verdictan.h cpp/verdictan.hpp
+	COPYFILE_DISABLE=1 tar -czf .build/packages/verdictan-native-0.1.0.tar.gz LICENSE c/verdictan.c c/verdictan.h c/bindings.c cpp/verdictan.hpp
 	COPYFILE_DISABLE=1 tar -czf .build/packages/verdictan-go-0.1.0.tar.gz LICENSE -C go go.mod verdictan.go
 	COPYFILE_DISABLE=1 tar -czf .build/packages/verdictan-swift-0.1.0.tar.gz LICENSE -C swift Package.swift Sources/Verdictan/Client.swift
 
@@ -46,3 +46,4 @@ rust-package: rust-test
 	cargo package --manifest-path rust/Cargo.toml --locked
 	cp rust/target/package/verdictan-0.1.0.crate .build/packages/
 include extended.mk
+include more.mk

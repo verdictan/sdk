@@ -47,4 +47,4 @@ extended-package: extended-test
 	COPYFILE_DISABLE=1 tar -czf .build/packages/verdictan-julia-0.1.0.tar.gz -C julia LICENSE Project.toml src/Verdictan.jl
 	COPYFILE_DISABLE=1 tar -czf .build/packages/verdictan-dart-0.1.0.tar.gz -C dart LICENSE pubspec.yaml README.md CHANGELOG.md lib/verdictan.dart example/client.dart
 
-package-all: package extended-package
+package-all: package extended-package more-package

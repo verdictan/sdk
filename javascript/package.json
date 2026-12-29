@@ -1,0 +1,21 @@
+{
+  "name": "@verdictan/javascript",
+  "version": "0.1.0",
+  "description": "Verdictan gateway and API client for javascript",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/verdictan/sdk.git",
+    "directory": "javascript"
+  },
+  "main": "index.cjs",
+  "files": [
+    "index.cjs"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

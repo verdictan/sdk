@@ -1,0 +1,13 @@
+opam-version: "2.0"
+synopsis: "Verdictan gateway and control-plane API client"
+maintainer: "support@verdictan.com"
+authors: ["Verdictan"]
+license: "MIT"
+homepage: "https://github.com/verdictan/sdk"
+bug-reports: "https://github.com/verdictan/sdk/issues"
+depends: [
+  "ocaml" {>= "4.14"}
+  "dune" {>= "3.0"}
+  "conf-libcurl"
+]
+build: [["dune" "build" "-p" name "-j" jobs]]

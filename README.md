@@ -21,7 +21,7 @@ Each example uses the local test server and test credentials.
 | C11 | Include `c/verdictan.h`. Link `.build/libverdictan.a` and libcurl. | [C](tests/client.c) |
 | C++17 | Include `cpp/verdictan.hpp`. Keep the adjacent `c/` directory. Link the same libraries as for C. | [C++](tests/client.cpp) |
 
-## Packages for ten additional languages
+## .NET, JVM, Dart, PHP, Julia and Objective-C
 
 Use the source links until a version is available in the registry.
 The package names in this table identify the intended registry entries.
@@ -47,6 +47,47 @@ The package names in this table identify the intended registry entries.
 - For PHP 8.2 or later, install the curl extension. Run `composer install` in the SDK repository. Load `vendor/autoload.php`.
 - For Julia 1.10 or later, run `import Pkg; Pkg.develop(path="julia")` from the SDK repository in your project environment.
 - For Objective-C, add `pod 'Verdictan', :path => '/path/to/sdk'` to your Podfile. Use the directory that contains `Verdictan.podspec`.
+
+## Additional clients and registry targets
+
+The following packages are available from source. Registry publication and name availability are unconfirmed.
+The examples use the local HTTP test server.
+
+| Language | Public registry | Package | Example |
+| --- | --- | --- | --- |
+| [JavaScript](javascript/) | npm | `@verdictan/javascript` | [CommonJS](tests/more/client.cjs) |
+| [CoffeeScript](coffeescript/) | npm | `@verdictan/coffeescript` | [CoffeeScript loader](tests/more/client.cjs) |
+| [LiveScript](livescript/) | npm | `@verdictan/livescript` | [LiveScript loader](tests/more/client.cjs) |
+| [ReScript](rescript/) | npm | `@verdictan/rescript` | [ReScript](rescript/test/Smoke.res) |
+| [ClojureScript](clojurescript/) | npm | `@verdictan/clojurescript` | [ClojureScript](tests/more/client.cljs) |
+| [Haxe](haxe/) | Haxelib | `verdictan` | [Haxe](tests/more/Smoke.hx) |
+| [Erlang](erlang/) | Hex | `verdictan_erlang` | [Erlang](tests/more/client.erl) |
+| [Elixir](elixir/) | Hex | `verdictan` | [Elixir](tests/more/client.exs) |
+| [Gleam](gleam/) | Hex | `verdictan_gleam` | [Gleam module on Erlang](tests/more/gleam.erl) |
+| [Hy](hy/) | PyPI | `verdictan-hy` | [Hy](tests/more/client.hy) |
+| [Cython](cython/) | PyPI | `verdictan-cython` | [Python extension](tests/more/client.py) |
+| [PowerShell](powershell/) | PowerShell Gallery | `Verdictan` | [PowerShell](tests/more/client.ps1) |
+| [R](r/) | CRAN | `verdictan` | [R](tests/more/client.R) |
+| [Lua](lua/) | LuaRocks | `verdictan` | [Lua](tests/more/client.lua) |
+| [Fennel](fennel/) | LuaRocks | `verdictan-fennel` | [Fennel](tests/more/client.fnl) |
+| [Nim](nim/) | Nimble | `verdictan` | [Nim](tests/more/client.nim) |
+| [D](d/) | DUB | `verdictan` | [D](tests/more/client.d) |
+| [OCaml](ocaml/) | opam | `verdictan` | [OCaml](tests/more/client.ml) |
+| [Common Lisp](commonlisp/) | Quicklisp | `verdictan` | [SBCL](tests/more/client.lisp) |
+| [Fortran](fortran/) | fpm registry | `verdictan` | [Fortran](tests/more/client.f90) |
+
+### Select the required transport
+
+- Use Node.js 20 or later for the first six clients in this table. Install the local `javascript/` package before you use the other five.
+- Register the CoffeeScript or LiveScript loader before you import its source. Use the JavaScript target for Haxe.
+- Use the Erlang package for Elixir and Gleam. The local build compiles the Erlang source with each binding.
+- Install the local `python/` package for Hy and Cython.
+- Use PowerShell 7.2 or later. Load `powershell/Verdictan.psd1` with `Import-Module`.
+- Install the `curl` package for R.
+- Build the Lua module with libcurl. Use the Lua module for Fennel.
+- Run `make native-http` for Nim, D, OCaml, Common Lisp and Fortran. Add `.build/clients/` to the linker search path for `verdictan_http`. Link libcurl.
+- For SBCL, set `VERDICTAN_HTTP_LIBRARY` to the absolute path of `.build/clients/libverdictan_http.so`.
+- In Fortran, check for a negative status before you read the body. A negative value identifies a transport error.
 
 ## Connect to Verdictan
 
@@ -122,10 +163,20 @@ npm ci --prefix typescript
 make test
 ```
 
-For the other ten clients, use macOS with the Xcode command line tools, Python 3, Ruby, .NET 8, JDK 17 or later, Maven, Dart 3.3 or later, PHP, Composer and Julia.
+For the second group of ten clients, use macOS with the Xcode command line tools, Python 3, Ruby, .NET 8, JDK 17 or later, Maven, Dart 3.3 or later, PHP, Composer and Julia.
 Run `make extended-test` to build and test these clients.
 Run `make extended-package` to include their distribution files in `.build/packages/`.
-Run `make package-all` to build and test all 21 clients and prepare the local packages.
+For the last 20 clients, install the compilers and runtimes for the languages in the last table.
+Use a Python virtual environment with `build`, `wheel`, `setuptools>=77`, `hy` and `Cython>=3`.
+Install the Lua development headers, Clang, LDC, GNU Fortran, SBCL and the R package `curl`.
+Set `LUA_INCLUDE` to the directory that contains `lua.h` if pkg-config cannot locate it.
+
+1. Run `npm ci --prefix tests/more` to install the Node.js test tools.
+2. Run `make more-test` to build the clients and run the HTTP tests.
+3. Run `make more-package` to prepare the npm packages, Python wheels, R package, Haxelib ZIP and source archives.
+
+Run `make package-all` to build and test all 41 clients and prepare the local packages.
+These commands do not upload packages.
 
 The test server checks authorization, paths, query parameters, JSON bodies, redirects and error responses.
 The tests do not require a Verdictan account or a model provider.

@@ -1,0 +1,9 @@
+name = "verdictan_gleam"
+version = "0.1.0"
+target = "erlang"
+licences = ["MIT"]
+description = "Verdictan gateway and control-plane API client"
+repository = { type = "github", user = "verdictan", repo = "sdk" }
+
+[dependencies]
+verdictan_erlang = ">= 0.1.0 and < 0.2.0"

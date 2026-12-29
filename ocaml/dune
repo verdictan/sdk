@@ -1,0 +1,4 @@
+(library
+ (public_name verdictan)
+ (foreign_stubs (language c) (names stubs))
+ (c_library_flags -lverdictan_http -lcurl))

@@ -1,0 +1,11 @@
+Package: verdictan
+Type: Package
+Title: Client for the Verdictan Gateway and API
+Version: 0.1.0
+Authors@R: person("Verdictan", role = c("aut", "cre"), email = "support@verdictan.com")
+Description: List control-plane resources and send nonstreaming model requests
+    through the Verdictan gateway.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Imports: curl
+URL: https://github.com/verdictan/sdk

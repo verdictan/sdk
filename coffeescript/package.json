@@ -1,0 +1,25 @@
+{
+  "name": "@verdictan/coffeescript",
+  "version": "0.1.0",
+  "description": "Verdictan gateway and API client for coffeescript",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/verdictan/sdk.git",
+    "directory": "coffeescript"
+  },
+  "main": "client.coffee",
+  "files": [
+    "client.coffee"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@verdictan/javascript": "0.1.0",
+    "coffeescript": "^2.7.0"
+  }
+}

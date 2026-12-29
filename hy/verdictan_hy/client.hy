@@ -1,0 +1,11 @@
+(import verdictan [Client])
+
+(defn client [url token] (Client url token))
+(defn request [api method path [body None]] (.request api method path body))
+(defn agents [api] (.agents api))
+(defn gateways [api] (.gateways api))
+(defn teams [api] (.teams api))
+(defn policies [api] (.policies api))
+(defn models [api] (.models api))
+(defn chat [api body] (.chat api body))
+(defn responses [api body] (.responses api body))

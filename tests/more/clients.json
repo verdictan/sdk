@@ -1,0 +1,22 @@
+{
+  "javascript": ["node","tests/more/client.cjs","javascript"],
+  "coffeescript": ["node","tests/more/client.cjs","coffeescript"],
+  "livescript": ["node","tests/more/client.cjs","livescript"],
+  "rescript": ["node","rescript/test/Smoke.bs.js"],
+  "clojurescript": ["nbb","-cp","clojurescript","tests/more/client.cljs"],
+  "haxe": ["node",".build/clients/haxe.js"],
+  "hy": ["hy","tests/more/client.hy"],
+  "cython": ["python3","tests/more/client.py"],
+  "powershell": ["pwsh","-NoProfile","-File","tests/more/client.ps1"],
+  "erlang": ["escript","tests/more/client.erl"],
+  "elixir": ["elixir","-pa",".build/clients","tests/more/client.exs"],
+  "gleam": ["escript","tests/more/gleam.erl"],
+  "commonlisp": ["sbcl","--script","tests/more/client.lisp"],
+  "lua": ["lua","tests/more/client.lua"],
+  "fennel": ["fennel","tests/more/client.fnl"],
+  "r": ["Rscript","--vanilla","tests/more/client.R"],
+  "nim": [".build/clients/nim"],
+  "d": [".build/clients/d"],
+  "ocaml": [".build/clients/ocaml"],
+  "fortran": [".build/clients/fortran"]
+}
