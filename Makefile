@@ -1,7 +1,7 @@
 GO ?= $(if $(wildcard .build/go/bin/go),$(CURDIR)/.build/go/bin/go,go)
 TSC ?= $(if $(wildcard typescript/node_modules/.bin/tsc),typescript/node_modules/.bin/tsc,tsc)
 .PHONY: build test
-build:
+build: rust-build
 	mkdir -p .build/java .build/groovy-classes
 	$(CC) -std=c11 -Wall -Wextra -Werror -c c/verdictan.c -o .build/verdictan.o
 	ar rcs .build/libverdictan.a .build/verdictan.o
@@ -17,11 +17,11 @@ build:
 	swift build --package-path swift
 	swiftc swift/Sources/Verdictan/Client.swift tests/main.swift -o .build/client-swift
 
-test: build
+test: build rust-test
 	python3 tests/test.py
 
 .PHONY: package
-package: test
+package: test rust-package
 	mkdir -p .build/packages .build/perl
 	cd typescript && npm pack --pack-destination ../.build/packages
 	uv build python --out-dir "$(CURDIR)/.build/packages"
@@ -33,3 +33,15 @@ package: test
 	COPYFILE_DISABLE=1 tar -czf .build/packages/verdictan-native-0.1.0.tar.gz LICENSE c/verdictan.c c/verdictan.h cpp/verdictan.hpp
 	COPYFILE_DISABLE=1 tar -czf .build/packages/verdictan-go-0.1.0.tar.gz LICENSE -C go go.mod verdictan.go
 	COPYFILE_DISABLE=1 tar -czf .build/packages/verdictan-swift-0.1.0.tar.gz LICENSE -C swift Package.swift Sources/Verdictan/Client.swift
+
+.PHONY: rust-build rust-test rust-package
+rust-build:
+	cargo build --manifest-path rust/Cargo.toml --locked --example client
+
+rust-test: rust-build
+	cargo test --manifest-path rust/Cargo.toml --locked
+
+rust-package: rust-test
+	mkdir -p .build/packages
+	cargo package --manifest-path rust/Cargo.toml --locked
+	cp rust/target/package/verdictan-0.1.0.crate .build/packages/

@@ -1,0 +1,11 @@
+[package]
+name = "verdictan"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Blocking Rust client for the Verdictan gateway and control-plane API"
+repository = "https://github.com/verdictan/sdk"
+readme = "README.md"
+
+[dependencies]
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "native-tls"] }

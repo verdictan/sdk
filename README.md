@@ -11,6 +11,7 @@ Each example uses the local test server and test credentials.
 | --- | --- | --- |
 | Python 3.10+ | Run `python3 -m pip install ./python` in a virtual environment. | [Python](tests/client.py) |
 | TypeScript on Node.js 20+ | Install the local `typescript/` package after the build. | [Node.js](tests/client.mjs) |
+| Rust | Run `cargo add verdictan --git https://github.com/verdictan/sdk.git`. | [Rust](rust/README.md) |
 | Go 1.20+ | Use a local module replacement for `github.com/verdictan/sdk/go` with the path to `go/`. | [Go](tests/client.go) |
 | Java 17+ | Add `.build/verdictan.jar` to the class path. | [Java](tests/Smoke.java) |
 | Groovy | Add `.build/verdictan-groovy.jar` to the class path. | [Groovy](tests/client.groovy) |
@@ -71,7 +72,7 @@ if available:
 For other JSON operations, use `request(method, path, body)`.
 Supply an encoded path relative to `/v1/`. Include query parameters in the path.
 Use only trusted paths. Encode each variable path segment separately.
-For a request without a body, use `null` in Java, `NULL` in C or an empty string in Go.
+For a request without a body, use `None` in Rust, `null` in Java, `NULL` in C or an empty string in Go.
 In other languages, omit the body.
 
 Supply JSON as UTF-8 text. In Perl, supply UTF-8 bytes.

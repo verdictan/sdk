@@ -7,6 +7,7 @@ import subprocess
 import threading
 
 clients = {
+    "Rust": ["rust/target/debug/examples/client"],
     "Python": ["python3", "tests/client.py"],
     "TypeScript": ["node", "tests/client.mjs"],
     "Ruby": ["ruby", "tests/client.rb"],
