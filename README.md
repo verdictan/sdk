@@ -1,0 +1,102 @@
+# Verdictan client libraries
+
+Use the control-plane API to list resources. Use the gateway that the Verdictan CLI starts to send model requests.
+The libraries use HTTP. They do not start a CLI process.
+
+## Select a library
+
+Each example uses the local test server and test credentials.
+
+| Language | How to use the source | Example |
+| --- | --- | --- |
+| Python 3.10+ | Run `python3 -m pip install ./python` in a virtual environment. | [Python](tests/client.py) |
+| TypeScript on Node.js 20+ | Install the local `typescript/` package after the build. | [Node.js](tests/client.mjs) |
+| Go 1.20+ | Use a local module replacement for `github.com/verdictan/sdk/go` with the path to `go/`. | [Go](tests/client.go) |
+| Java 17+ | Add `.build/verdictan.jar` to the class path. | [Java](tests/Smoke.java) |
+| Groovy | Add `.build/verdictan-groovy.jar` to the class path. | [Groovy](tests/client.groovy) |
+| Ruby | Load `ruby/verdictan.rb` with `require_relative`. | [Ruby](tests/client.rb) |
+| Perl | Add `perl/` to the module search path. For HTTPS, install `IO::Socket::SSL` and `Net::SSLeay`. | [Perl](tests/client.pl) |
+| Swift 5.9+ | Add `swift/` as a local Swift package. Import `Verdictan`. | [Swift](tests/main.swift) |
+| C11 | Include `c/verdictan.h`. Link `.build/libverdictan.a` and libcurl. | [C](tests/client.c) |
+| C++17 | Include `cpp/verdictan.hpp`. Keep the adjacent `c/` directory. Link the same libraries as for C. | [C++](tests/client.cpp) |
+
+## Connect to Verdictan
+
+1. Set `VERDICTAN_API_URL` to the [API URL for your region](https://verdictan.com/docs/api/).
+2. Set `VERDICTAN_API_TOKEN` to a token with the required permissions.
+3. Set `VERDICTAN_BASE_URL` to the [agent URL](https://verdictan.com/docs/connect-your-application/) with `/v1`.
+4. Set `VERDICTAN_CLIENT_TOKEN` to the application token.
+5. Create one client for each service.
+
+Use HTTPS for remote hosts. Use HTTP only for local tests.
+Keep tokens in a secret store. Each client sends its token with every request to its configured host.
+
+```python
+import json
+import os
+from verdictan import Client
+
+api = Client(os.environ["VERDICTAN_API_URL"], os.environ["VERDICTAN_API_TOKEN"])
+gateway = Client(os.environ["VERDICTAN_BASE_URL"], os.environ["VERDICTAN_CLIENT_TOKEN"])
+
+agents = api.request("GET", "agents?limit=10")
+if agents.status != 200:
+    raise RuntimeError(agents.status)
+
+models = gateway.models()
+if models.status != 200:
+    raise RuntimeError(models.status)
+available = json.loads(models.body)["data"]
+if available:
+    result = gateway.chat(json.dumps({
+        "model": available[0]["id"],
+        "messages": [{"role": "user", "content": "What is 2 + 2?"}],
+        "stream": False,
+    }))
+    print(result.status)
+```
+
+## Select a method
+
+| Service | Method | HTTP request |
+| --- | --- | --- |
+| Control plane | `agents()` | `GET /v1/agents` |
+| Control plane | `gateways()` | `GET /v1/gateways` |
+| Control plane | `teams()` | `GET /v1/teams` |
+| Control plane | `policies()` | `GET /v1/policies` |
+| Gateway | `models()` | `GET /v1/models` |
+| Gateway | `chat(body)` | `POST /v1/chat/completions` |
+| Gateway | `responses(body)` | `POST /v1/responses` |
+
+For other JSON operations, use `request(method, path, body)`.
+Supply an encoded path relative to `/v1/`. Include query parameters in the path.
+Use only trusted paths. Encode each variable path segment separately.
+For a request without a body, use `null` in Java, `NULL` in C or an empty string in Go.
+In other languages, omit the body.
+
+Supply JSON as UTF-8 text. In Perl, supply UTF-8 bytes.
+The client reads the complete response into memory. Use nonstreaming requests.
+Check the HTTP status before you decode the body. The client returns redirects and HTTP errors to the caller.
+
+- In Go, use exported names such as `Agents`. Supply a context first. Check the returned error.
+- In C, use the `vd_` prefix. Supply the client first. Check `error` before you read `status`. Call `free(response.body)` after each request.
+- In C and C++, initialize libcurl before use. Call `curl_global_cleanup()` after the last request.
+- In Swift and TypeScript, use `await`.
+- In languages with exceptions, handle transport errors separately from HTTP responses.
+
+## Run the local tests
+
+Install the tools in the table and the libcurl development files.
+Run these commands from the directory that contains this file.
+
+```sh
+npm ci --prefix typescript
+make test
+```
+
+The test server checks authorization, paths, query parameters, JSON bodies, redirects and error responses.
+The tests do not require a Verdictan account or a model provider.
+
+## License
+
+The [MIT License](LICENSE) applies to these SDKs.

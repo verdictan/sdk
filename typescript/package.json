@@ -1,0 +1,27 @@
+{
+  "name": "@verdictan/client",
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "exports": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc --strict --declaration --target es2022 --module nodenext --outDir dist index.ts",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  },
+  "description": "Verdictan gateway and control-plane API client for Node.js",
+  "homepage": "https://verdictan.com/docs/api/",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}
