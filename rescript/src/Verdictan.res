@@ -1,7 +1,7 @@
 type client
 type response = {status: int, body: string}
 
-@module("@verdictan/javascript") @new external make: (string, string) => client = "Client"
+@module("@verdictan.com/javascript") @new external make: (string, string) => client = "Client"
 @send external request: (client, string, string, ~body: string=?, unit) => promise<response> = "request"
 @send external agents: (client) => promise<response> = "agents"
 @send external gateways: (client) => promise<response> = "gateways"

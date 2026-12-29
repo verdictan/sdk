@@ -1,5 +1,5 @@
 {
-  "name": "@verdictan/client",
+  "name": "@verdictan.com/client",
   "version": "0.1.0",
   "license": "MIT",
   "type": "module",
@@ -18,10 +18,15 @@
   "devDependencies": {
     "typescript": "5.9.3"
   },
-  "description": "Verdictan gateway and control-plane API client for Node.js",
+  "description": "TypeScript client for the Verdictan gateway and API",
   "homepage": "https://verdictan.com/docs/api/",
   "publishConfig": {
     "access": "public",
     "registry": "https://registry.npmjs.org/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/verdictan/sdk.git",
+    "directory": "typescript"
   }
 }

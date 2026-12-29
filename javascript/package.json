@@ -1,7 +1,7 @@
 {
-  "name": "@verdictan/javascript",
+  "name": "@verdictan.com/javascript",
   "version": "0.1.0",
-  "description": "Verdictan gateway and API client for javascript",
+  "description": "JavaScript client for the Verdictan gateway and API",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -17,5 +17,6 @@
   },
   "publishConfig": {
     "access": "public"
-  }
+  },
+  "homepage": "https://verdictan.com/docs/api/"
 }

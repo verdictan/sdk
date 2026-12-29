@@ -3,7 +3,8 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "verdictan"
+readme = "README.md"
+name = "verdictan-client"
 description = "Verdictan gateway and control-plane API client"
 version = "0.1.0"
 license = "MIT"
@@ -15,3 +16,5 @@ py-modules = ["verdictan"]
 
 [project.urls]
 Documentation = "https://verdictan.com/docs/api/"
+Homepage = "https://verdictan.com/"
+Source = "https://github.com/verdictan/sdk"

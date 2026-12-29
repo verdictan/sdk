@@ -1,3 +1,5 @@
+![Verdictan shield](https://verdictan.com/brand/logo-128.png)
+
 # Verdictan for Rust
 
 Use this blocking client for the Verdictan control-plane API and CLI gateway.

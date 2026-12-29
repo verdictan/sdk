@@ -1,5 +1,5 @@
 (ns verdictan.client
-  (:require ["@verdictan/javascript" :as sdk]))
+  (:require ["@verdictan.com/javascript" :as sdk]))
 
 (defn client [url token] (new sdk/Client url token))
 

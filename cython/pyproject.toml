@@ -3,12 +3,13 @@ requires = ["setuptools>=77", "Cython>=3"]
 build-backend = "setuptools.build_meta"
 
 [project]
+readme = "README.md"
 name = "verdictan-cython"
 version = "0.1.0"
 license = "MIT"
 description = "Cython bindings for the Verdictan gateway and API"
 requires-python = ">=3.10"
-dependencies = ["verdictan>=0.1,<0.2"]
+dependencies = ["verdictan-client>=0.1,<0.2"]
 
 [tool.setuptools]
 packages = ["verdictan_cython"]
@@ -19,3 +20,8 @@ verdictan_cython = ["*.pxd", "*.pyx"]
 [[tool.setuptools.ext-modules]]
 name = "verdictan_cython.client"
 sources = ["verdictan_cython/client.pyx"]
+
+[project.urls]
+Documentation = "https://verdictan.com/docs/api/"
+Homepage = "https://verdictan.com/"
+Source = "https://github.com/verdictan/sdk"

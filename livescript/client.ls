@@ -1,4 +1,4 @@
-{Client} = require '@verdictan/javascript'
+{Client} = require '@verdictan.com/javascript'
 
 class Verdictan
   (url, token) -> @api = new Client url, token

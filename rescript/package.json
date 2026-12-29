@@ -1,7 +1,7 @@
 {
-  "name": "@verdictan/rescript",
+  "name": "@verdictan.com/rescript",
   "version": "0.1.0",
-  "description": "Verdictan gateway and API client for rescript",
+  "description": "ReScript client for the Verdictan gateway and API",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -20,6 +20,7 @@
     "access": "public"
   },
   "dependencies": {
-    "@verdictan/javascript": "0.1.0"
-  }
+    "@verdictan.com/javascript": "0.1.0"
+  },
+  "homepage": "https://verdictan.com/docs/api/"
 }
