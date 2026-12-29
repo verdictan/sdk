@@ -1,3 +1,5 @@
+![Verdictan shield](https://verdictan.com/brand/logo-128.png)
+
 # Verdictan client libraries
 
 Use the control-plane API to list resources. Use the gateway that the Verdictan CLI starts to send model requests.
@@ -9,7 +11,7 @@ Each example uses the local test server and test credentials.
 
 | Language | How to use the source | Example |
 | --- | --- | --- |
-| Python 3.10+ | Run `python3 -m pip install ./python` in a virtual environment. | [Python](tests/client.py) |
+| Python 3.10+ | Use the distribution name `verdictan-client`. For a local installation, run `python3 -m pip install ./python` in a virtual environment. | [Python](tests/client.py) |
 | TypeScript on Node.js 20+ | Install the local `typescript/` package after the build. | [Node.js](tests/client.mjs) |
 | Rust | Run `cargo add verdictan --git https://github.com/verdictan/sdk.git`. | [Rust](rust/README.md) |
 | Go 1.20+ | Use a local module replacement for `github.com/verdictan/sdk/go` with the path to `go/`. | [Go](tests/client.go) |
@@ -55,11 +57,11 @@ The examples use the local HTTP test server.
 
 | Language | Public registry | Package | Example |
 | --- | --- | --- | --- |
-| [JavaScript](javascript/) | npm | `@verdictan/javascript` | [CommonJS](tests/more/client.cjs) |
-| [CoffeeScript](coffeescript/) | npm | `@verdictan/coffeescript` | [CoffeeScript loader](tests/more/client.cjs) |
-| [LiveScript](livescript/) | npm | `@verdictan/livescript` | [LiveScript loader](tests/more/client.cjs) |
-| [ReScript](rescript/) | npm | `@verdictan/rescript` | [ReScript](rescript/test/Smoke.res) |
-| [ClojureScript](clojurescript/) | npm | `@verdictan/clojurescript` | [ClojureScript](tests/more/client.cljs) |
+| [JavaScript](javascript/) | npm | `@verdictan.com/javascript` | [CommonJS](tests/more/client.cjs) |
+| [CoffeeScript](coffeescript/) | npm | `@verdictan.com/coffeescript` | [CoffeeScript loader](tests/more/client.cjs) |
+| [LiveScript](livescript/) | npm | `@verdictan.com/livescript` | [LiveScript loader](tests/more/client.cjs) |
+| [ReScript](rescript/) | npm | `@verdictan.com/rescript` | [ReScript](rescript/test/Smoke.res) |
+| [ClojureScript](clojurescript/) | npm | `@verdictan.com/clojurescript` | [ClojureScript](tests/more/client.cljs) |
 | [Haxe](haxe/) | Haxelib | `verdictan` | [Haxe](tests/more/Smoke.hx) |
 | [Erlang](erlang/) | Hex | `verdictan_erlang` | [Erlang](tests/more/client.erl) |
 | [Elixir](elixir/) | Hex | `verdictan` | [Elixir](tests/more/client.exs) |

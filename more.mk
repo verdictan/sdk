@@ -4,8 +4,8 @@ export PATH := $(CURDIR)/tests/more/node_modules/.bin:$(PATH)
 
 .PHONY: node-clients
 node-clients:
-	mkdir -p $(MORE) .build/node_modules/@verdictan
-	ln -sfn ../../../javascript .build/node_modules/@verdictan/javascript
+	mkdir -p $(MORE) .build/node_modules/@verdictan.com
+	ln -sfn ../../../javascript .build/node_modules/@verdictan.com/javascript
 	cd rescript && rescript build
 	haxe -cp haxe/src -cp tests/more -main Smoke -js $(MORE)/haxe.js
 

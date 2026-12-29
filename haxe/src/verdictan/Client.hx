@@ -4,7 +4,7 @@ import js.lib.Promise;
 
 typedef Response = {status:Int, body:String};
 
-@:jsRequire("@verdictan/javascript", "Client")
+@:jsRequire("@verdictan.com/javascript", "Client")
 extern class Client {
     public function new(url:String, token:String);
     public function request(method:String, path:String, ?body:String):Promise<Response>;

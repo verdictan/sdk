@@ -17,6 +17,11 @@ clients = {
     "Groovy": ["groovy", "-cp", ".build/verdictan-groovy.jar", "tests/client.groovy"],
     **{lang: [".build/client-" + lang] for lang in ("go", "c", "cpp", "swift")},
 }
+if "--registry" in sys.argv:
+    registry = json.loads(Path("tests/more/clients.json").read_text())
+    clients = {key: clients[key] for key in ("Python", "TypeScript")}
+    for name in ("javascript", "coffeescript", "livescript", "rescript", "clojurescript", "hy", "cython"):
+        clients[name] = registry[name]
 if "--extended" in sys.argv:
     clients = {
         **{lang: ["dotnet", f"tests/{lang}/bin/Release/net8.0/Smoke.dll"]
@@ -79,7 +84,8 @@ class Handler(BaseHTTPRequestHandler):
         pass
 
 
-env = dict(os.environ, PYTHONPATH=os.pathsep.join(["python", ".build/clients"]), NO_PROXY="127.0.0.1", no_proxy="127.0.0.1")
+paths_for_import = [] if "--registry" in sys.argv else ["python", ".build/clients"]
+env = dict(os.environ, PYTHONPATH=os.pathsep.join(paths_for_import), NO_PROXY="127.0.0.1", no_proxy="127.0.0.1")
 with HTTPServer(("127.0.0.1", 0), Handler) as server:
     threading.Thread(target=server.serve_forever, daemon=True).start()
     url = f"http://127.0.0.1:{server.server_port}"

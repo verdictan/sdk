@@ -47,3 +47,25 @@ rust-package: rust-test
 	cp rust/target/package/verdictan-0.1.0.crate .build/packages/
 include extended.mk
 include more.mk
+
+.PHONY: registry-packages swift-check
+registry-packages:
+	mkdir -p .build/node_modules/@verdictan.com .build/registry
+	ln -sfn ../../../javascript .build/node_modules/@verdictan.com/javascript
+	npm ci --prefix typescript --ignore-scripts
+	npm ci --prefix tests/more --ignore-scripts
+	cd rescript && rescript build
+	cd typescript && npm run build
+	for dir in javascript typescript coffeescript livescript rescript clojurescript; do \
+		(cd $$dir && npm pack --ignore-scripts --pack-destination ../.build/registry) || exit 1; \
+	done
+	python3 -m venv .build/registry-env
+	.build/registry-env/bin/python -m pip install 'setuptools>=77' wheel build 'Cython>=3' 'hy>=1'
+	for dir in python hy cython; do \
+		.build/registry-env/bin/python -m build --no-isolation --outdir .build/registry $$dir || exit 1; \
+	done
+	.build/registry-env/bin/python -m pip install --no-deps .build/registry/*.whl
+	PATH="$(CURDIR)/.build/registry-env/bin:$$PATH" .build/registry-env/bin/python tests/test.py --registry
+
+swift-check:
+	swift build
