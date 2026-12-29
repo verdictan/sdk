@@ -48,3 +48,8 @@ extended-package: extended-test
 	COPYFILE_DISABLE=1 tar -czf .build/packages/verdictan-dart-0.1.0.tar.gz -C dart LICENSE pubspec.yaml README.md CHANGELOG.md lib/verdictan.dart example/client.dart
 
 package-all: package extended-package more-package
+
+.PHONY: central-packages
+central-packages:
+	$(MAKE) -C . jvm-build JVM_MODULES="java kotlin scala groovy"
+	python3 central.py
