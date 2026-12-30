@@ -1,0 +1,9 @@
+{
+  "name": "@verdictan/client",
+  "version": "0.1.0",
+  "exports": "./index.ts",
+  "license": "MIT",
+  "publish": {
+    "include": ["index.ts", "README.md", "LICENSE", "jsr.json"]
+  }
+}

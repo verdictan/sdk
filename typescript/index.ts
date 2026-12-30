@@ -1,3 +1,10 @@
+/** HTTP status and unparsed response body. */
+export interface ClientResponse {
+  status: number;
+  body: string;
+}
+
+/** Client for the Verdictan API or gateway. */
 export class Client {
   readonly #base: string;
   readonly #token: string;
@@ -12,7 +19,7 @@ export class Client {
     this.#token = token;
   }
 
-  async request(method: string, path: string, body?: string) {
+  async request(method: string, path: string, body?: string): Promise<ClientResponse> {
     const response = await fetch(this.#base + path, {
       method, body, redirect: "manual", signal: AbortSignal.timeout(60000),
       headers: {
@@ -24,11 +31,11 @@ export class Client {
     return { status: response.status, body: await response.text() };
   }
 
-  agents() { return this.request("GET", "agents"); }
-  gateways() { return this.request("GET", "gateways"); }
-  teams() { return this.request("GET", "teams"); }
-  policies() { return this.request("GET", "policies"); }
-  models() { return this.request("GET", "models"); }
-  chat(body: string) { return this.request("POST", "chat/completions", body); }
-  responses(body: string) { return this.request("POST", "responses", body); }
+  agents(): Promise<ClientResponse> { return this.request("GET", "agents"); }
+  gateways(): Promise<ClientResponse> { return this.request("GET", "gateways"); }
+  teams(): Promise<ClientResponse> { return this.request("GET", "teams"); }
+  policies(): Promise<ClientResponse> { return this.request("GET", "policies"); }
+  models(): Promise<ClientResponse> { return this.request("GET", "models"); }
+  chat(body: string): Promise<ClientResponse> { return this.request("POST", "chat/completions", body); }
+  responses(body: string): Promise<ClientResponse> { return this.request("POST", "responses", body); }
 }

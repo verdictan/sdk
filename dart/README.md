@@ -1,3 +1,5 @@
+![Verdictan shield](https://verdictan.com/brand/logo-128.png)
+
 # Verdictan for Dart
 
 Use this client in a Dart application with access to `dart:io`.

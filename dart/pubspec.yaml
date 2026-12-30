@@ -2,5 +2,8 @@ name: verdictan
 version: 0.1.0
 description: A Dart client for the Verdictan gateway and control-plane API on native platforms.
 repository: https://github.com/verdictan/sdk/tree/main/dart
+homepage: https://verdictan.com/
+documentation: https://verdictan.com/docs/api/
+issue_tracker: https://github.com/verdictan/sdk/issues
 environment:
   sdk: '>=3.3.0 <4.0.0'

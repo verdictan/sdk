@@ -1,0 +1,12 @@
+{
+  "name": "Verdictan",
+  "version": "0.1.2",
+  "description": "C and C++ clients for the Verdictan gateway and API on native hosts with libcurl.",
+  "keywords": ["verdictan", "gateway", "api"],
+  "authors": [{"name": "Verdictan", "url": "https://verdictan.com/"}],
+  "repository": {"type": "git", "url": "https://github.com/verdictan/sdk.git"},
+  "homepage": "https://verdictan.com/docs/api/",
+  "license": "MIT",
+  "platforms": ["native"],
+  "headers": ["verdictan.h", "verdictan.hpp"]
+}
