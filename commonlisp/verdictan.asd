@@ -3,5 +3,5 @@
   :author "Verdictan"
   :version "0.1.0"
   :license "MIT"
-  :homepage "https://github.com/verdictan/sdk"
+  :homepage "https://verdictan.com/docs/api/"
   :components ((:file "verdictan")))

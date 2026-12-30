@@ -10,7 +10,7 @@
     "verdictan_http",
     "curl"
   ],
-  "homepage": "https://github.com/verdictan/sdk",
+  "homepage": "https://verdictan.com/docs/api/",
   "sourcePaths": [
     "d/source"
   ],

@@ -1,6 +1,8 @@
 {
     "name": "verdictan/client",
     "description": "Verdictan gateway and control-plane API client",
+    "homepage": "https://verdictan.com/",
+    "support": { "docs": "https://verdictan.com/docs/api/", "issues": "https://github.com/verdictan/sdk/issues", "source": "https://github.com/verdictan/sdk" },
     "license": "MIT",
     "require": { "php": ">=8.2", "ext-curl": "*" },
     "autoload": { "psr-4": { "Verdictan\\": "php/src/" } }

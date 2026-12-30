@@ -2,7 +2,7 @@ Pod::Spec.new do |s|
   s.name = 'Verdictan'
   s.version = '0.1.0'
   s.summary = 'Objective-C client for the Verdictan gateway and control-plane API.'
-  s.homepage = 'https://github.com/verdictan/sdk'
+  s.homepage = 'https://verdictan.com/docs/api/'
   s.license = { :type => 'MIT', :file => 'LICENSE' }
   s.author = 'Verdictan'
   s.source = { :git => 'https://github.com/verdictan/sdk.git', :tag => "v#{s.version}" }

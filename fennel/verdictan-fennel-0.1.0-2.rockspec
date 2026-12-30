@@ -1,9 +1,10 @@
 package = "verdictan-fennel"
-version = "0.1.0-1"
+version = "0.1.0-2"
 source = { url = "git+https://github.com/verdictan/sdk.git", tag = "v0.1.0" }
 description = {
   summary = "Verdictan gateway and API client for Fennel",
-  homepage = "https://github.com/verdictan/sdk", license = "MIT"
+  detailed = "List API resources and send model requests through the Verdictan gateway.",
+  homepage = "https://verdictan.com/docs/api/", license = "MIT"
 }
 dependencies = {"lua >= 5.2", "verdictan >= 0.1.0", "fennel >= 1.5"}
 build = {

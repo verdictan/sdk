@@ -2,7 +2,7 @@
 
 # Verdictan client libraries
 
-Use the control-plane API to list resources. Use the gateway that the Verdictan CLI starts to send model requests.
+Use the [Verdictan control-plane API](https://verdictan.com/docs/api/) to list resources. Use the gateway that the Verdictan CLI starts to send model requests.
 The libraries use HTTP. They do not start a CLI process.
 
 ## Select a library

@@ -3,7 +3,9 @@ synopsis: "Verdictan gateway and control-plane API client"
 maintainer: "support@verdictan.com"
 authors: ["Verdictan"]
 license: "MIT"
-homepage: "https://github.com/verdictan/sdk"
+homepage: "https://verdictan.com/"
+doc: "https://verdictan.com/docs/api/"
+dev-repo: "git+https://github.com/verdictan/sdk.git"
 bug-reports: "https://github.com/verdictan/sdk/issues"
 depends: [
   "ocaml" {>= "4.14"}

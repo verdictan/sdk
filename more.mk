@@ -81,7 +81,7 @@ more-package: more-test
 	@set -e; for dir in javascript coffeescript livescript clojurescript rescript; do \
 		(cd $$dir && npm pack --ignore-scripts --pack-destination ../.build/packages); \
 	done
-	cd haxe && zip -q ../.build/packages/verdictan-haxe-0.1.0.zip haxelib.json LICENSE src/verdictan/Client.hx
+	cd haxe && zip -q ../.build/packages/verdictan-haxe-0.1.1.zip haxelib.json LICENSE src/verdictan/Client.hx
 	@set -e; for dir in erlang elixir gleam powershell lua fennel nim d ocaml commonlisp fortran; do \
 		case "$$dir" in \
 		  erlang) files="erlang/src erlang/rebar.config" ;; \
