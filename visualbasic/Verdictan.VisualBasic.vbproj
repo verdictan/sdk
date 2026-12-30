@@ -3,12 +3,21 @@
     <TargetFramework>net8.0</TargetFramework>
     <Version>0.1.0</Version>
     <Authors>Verdictan</Authors>
-    <Description>Verdictan gateway and control-plane API client for visualbasic</Description>
+    <Description>Verdictan gateway and control-plane API client for Visual Basic</Description>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://verdictan.com/docs/api/</PackageProjectUrl>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>logo-128.png</PackageIcon>
+    <PackageTags>verdictan;gateway;api;client</PackageTags>
+    <RepositoryType>git</RepositoryType>
     <RepositoryUrl>https://github.com/verdictan/sdk</RepositoryUrl>
     <OptionStrict>On</OptionStrict>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../csharp/Verdictan.Client.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="../packaging/nuget/README.md" Pack="true" PackagePath="/" />
+    <None Include="../packaging/nuget/logo-128.png" Pack="true" PackagePath="/" />
   </ItemGroup>
 </Project>

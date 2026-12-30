@@ -10,7 +10,10 @@
     AliasesToExport = @()
     VariablesToExport = @()
     PrivateData = @{ PSData = @{
-        ProjectUri = 'https://github.com/verdictan/sdk'
+        ProjectUri = 'https://verdictan.com/docs/api/'
+        IconUri = 'https://verdictan.com/brand/logo-128.png'
+        Tags = @('Verdictan', 'Gateway', 'API', 'Client')
+        ReleaseNotes = 'Source code at https://github.com/verdictan/sdk/tree/main/powershell'
         LicenseUri = 'https://github.com/verdictan/sdk/blob/main/LICENSE'
     } }
 }
