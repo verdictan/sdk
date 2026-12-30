@@ -20,12 +20,17 @@ build: rust-build
 test: build rust-test
 	python3 tests/test.py
 
+.PHONY: ruby-package
+ruby-package:
+	mkdir -p .build/packages
+	ruby -c ruby/verdictan.rb
+	cd ruby && gem build verdictan.gemspec --output ../.build/packages/verdictan-0.1.0.gem
+
 .PHONY: package
-package: test rust-package
+package: test rust-package ruby-package
 	mkdir -p .build/packages .build/perl
 	cd typescript && npm pack --pack-destination ../.build/packages
 	uv build python --out-dir "$(CURDIR)/.build/packages"
-	cd ruby && gem build verdictan.gemspec --output ../.build/packages/verdictan-0.1.0.gem
 	cp LICENSE perl/Makefile.PL perl/MANIFEST perl/Verdictan.pm .build/perl/
 	cd .build/perl && rm -f Verdictan-0.1.0.tar.gz && perl Makefile.PL && $(MAKE) dist && cp Verdictan-0.1.0.tar.gz ../packages/
 	cp .build/verdictan.jar .build/packages/verdictan-0.1.0.jar
