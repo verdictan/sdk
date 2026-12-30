@@ -115,3 +115,17 @@ gleam-hex-sources:
 	sed '/^verdictan_erlang = /d' gleam/gleam.toml > .build/hex/export/gleam.toml
 	cd .build/hex/export && gleam export hex-tarball
 	tar -xOf .build/hex/export/build/verdictan_gleam-0.1.0.tar contents.tar.gz | tar -xzf - -C packaging/gleam src/verdictan.erl include/verdictan_Response.hrl
+
+.PHONY: jsr-package platformio-package
+jsr-package:
+	mkdir -p .build/jsr
+	cp packaging/jsr/jsr.json packaging/jsr/README.md typescript/index.ts typescript/LICENSE .build/jsr/
+	cd .build/jsr && npx --yes jsr publish --dry-run --allow-dirty
+
+platformio-package:
+	mkdir -p .build/platformio/src
+	cp -R packaging/platformio/. .build/platformio/
+	cp LICENSE .build/platformio/
+	cp c/verdictan.c c/verdictan.h c/bindings.c .build/platformio/src/
+	sed 's|../c/verdictan.h|verdictan.h|' cpp/verdictan.hpp > .build/platformio/src/verdictan.hpp
+	cd .build/platformio && pio pkg pack --output ../verdictan-platformio.tar.gz
