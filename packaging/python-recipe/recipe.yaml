@@ -1,0 +1,35 @@
+package:
+  name: verdictan-client
+  version: 0.1.0
+source:
+  url: https://files.pythonhosted.org/packages/source/v/verdictan-client/verdictan_client-0.1.0.tar.gz
+  sha256: 20338359f8dee6dc55e89c9d493681a97e472cb3fc695f38cbe27cefc50642fe
+build:
+  number: 0
+  noarch: python
+  script: python -m pip install . -vv --no-deps --no-build-isolation
+requirements:
+  host:
+    - python 3.10.*
+    - pip
+    - setuptools >=77
+  run:
+    - python >=3.10
+tests:
+  - python:
+      imports:
+        - verdictan
+  - script: python -c "from verdictan import Client; Client('https://example.com', 'test')"
+about:
+  homepage: https://verdictan.com/
+  repository: https://github.com/verdictan/sdk
+  documentation: https://verdictan.com/docs/api/
+  license: MIT
+  license_file: LICENSE
+  summary: Python client for the Verdictan gateway and control-plane API
+  description: |
+    [![Verdictan](https://verdictan.com/brand/logo-128.png)](https://verdictan.com/)
+
+    List agents, gateways, teams and policies. Send model requests through a
+    [Verdictan](https://verdictan.com/) gateway from Python 3.10 or later.
+    See the [API documentation](https://verdictan.com/docs/api/).
