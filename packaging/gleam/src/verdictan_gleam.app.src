@@ -1,0 +1,7 @@
+{application, verdictan_gleam, [
+    {vsn, "0.1.0"},
+    {applications, [verdictan_erlang]},
+    {description, "Verdictan gateway and control-plane API client"},
+    {modules, [verdictan]},
+    {registered, []}
+]}.
