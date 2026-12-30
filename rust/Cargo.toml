@@ -4,6 +4,8 @@ version = "0.1.0"
 edition = "2021"
 license = "MIT"
 description = "Blocking Rust client for the Verdictan gateway and control-plane API"
+homepage = "https://verdictan.com/"
+documentation = "https://verdictan.com/docs/api/"
 repository = "https://github.com/verdictan/sdk"
 readme = "README.md"
 

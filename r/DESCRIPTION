@@ -8,4 +8,5 @@ Description: List control-plane resources and send nonstreaming model requests
 License: MIT + file LICENSE
 Encoding: UTF-8
 Imports: curl
-URL: https://github.com/verdictan/sdk
+URL: https://verdictan.com/docs/api/, https://github.com/verdictan/sdk
+BugReports: https://github.com/verdictan/sdk/issues

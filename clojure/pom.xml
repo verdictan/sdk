@@ -1,9 +1,9 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0">
   <modelVersion>4.0.0</modelVersion>
-  <groupId>org.clojars.helloverdictan</groupId><artifactId>verdictan-clojure</artifactId><version>0.1.0</version>
+  <groupId>org.clojars.helloverdictan</groupId><artifactId>verdictan-clojure</artifactId><version>0.1.1</version>
   <name>Verdictan for Clojure</name>
-  <description>Client for the Verdictan gateway and control-plane API</description>
-  <url>https://github.com/verdictan/sdk</url>
+  <description>Clojure client for the Verdictan gateway and control-plane API</description>
+  <url>https://verdictan.com/docs/api/</url>
   <licenses><license><name>MIT</name><url>https://opensource.org/licenses/MIT</url></license></licenses>
   <developers><developer><name>Verdictan</name><url>https://verdictan.com</url></developer></developers>
   <scm><url>https://github.com/verdictan/sdk</url><connection>scm:git:https://github.com/verdictan/sdk.git</connection></scm>

@@ -39,5 +39,6 @@ for directory, source, namespace in [
 <title>{name} API</title><h1>{name}</h1>
 <p>Use the control-plane URL and token to list resources.
 Use the gateway URL and application token to send model requests.</p>
-<a href="https://github.com/verdictan/sdk/tree/v{version}/tests">Client examples</a>
+<a href="https://verdictan.com/docs/api/">Verdictan API documentation</a>
+<a href="https://github.com/verdictan/sdk/tree/main/tests">Client examples</a>
 <h2>Public JVM methods</h2><pre>{escape(api)}</pre></html>""")
