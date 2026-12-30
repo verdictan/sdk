@@ -1,0 +1,26 @@
+Source: verdictan-sdk
+Section: libs
+Priority: optional
+Maintainer: Verdictan <dennis@verdictan.com>
+Build-Depends: debhelper-compat (= 13), libcurl4-openssl-dev
+Standards-Version: 4.7.0
+Homepage: https://verdictan.com/docs/api/
+Vcs-Git: https://github.com/verdictan/sdk.git
+Vcs-Browser: https://github.com/verdictan/sdk
+
+Package: libverdictan0
+Architecture: any
+Multi-Arch: same
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: Verdictan client library for the gateway and control-plane API
+ List resources and send model requests through a Verdictan gateway.
+ This package supplies the shared library for C and C++ applications.
+
+Package: libverdictan-dev
+Section: libdevel
+Architecture: any
+Multi-Arch: same
+Depends: libverdictan0 (= ${binary:Version}), libcurl4-openssl-dev, ${misc:Depends}
+Description: C and C++ headers for the Verdictan client library
+ Use the Verdictan API to list agents, gateways, teams and policies.
+ This package supplies the headers and linker files for development.
