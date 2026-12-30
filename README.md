@@ -35,7 +35,7 @@ The package names in this table identify the intended registry entries.
 | [Visual Basic .NET](visualbasic/) | NuGet | `Verdictan.VisualBasic` | [Visual Basic](tests/visualbasic/Program.vb) |
 | [Kotlin](kotlin/) | Maven Central | `io.github.verdictan:verdictan-kotlin` | [Kotlin](kotlin/src/test/kotlin/Smoke.kt) |
 | [Scala 2.13](scala/) | Maven Central | `io.github.verdictan:verdictan-scala_2.13` | [Scala](scala/src/test/scala/Smoke.scala) |
-| [Clojure](clojure/) | Clojars | `org.clojars.verdictan/verdictan-clojure` | [Clojure](tests/client.clj) |
+| [Clojure](clojure/) | Clojars | `org.clojars.helloverdictan/verdictan-clojure` | [Clojure](tests/client.clj) |
 | [Dart](dart/) | pub.dev | `verdictan` | [Dart](dart/example/client.dart) |
 | [PHP](php/) | Packagist | `verdictan/client` | [PHP](tests/client.php) |
 | [Julia](julia/) | Julia General | `Verdictan` | [Julia](tests/client.jl) |

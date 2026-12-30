@@ -99,3 +99,19 @@ more-package: more-test
 		case "$$dir" in nim|d|ocaml|commonlisp|fortran) files="$$files c/verdictan.c c/verdictan.h c/bindings.c" ;; esac; \
 		COPYFILE_DISABLE=1 tar -czf .build/packages/verdictan-$$dir-0.1.0.tar.gz $$dir/LICENSE $$files; \
 	done
+
+# Generate the Erlang files for Hex without publishing or vendoring the dependency.
+.PHONY: gleam-hex-sources
+gleam-hex-sources:
+	mkdir -p .build/hex/gleam .build/hex/erlang packaging/gleam/src packaging/gleam/include
+	cp -R gleam/src .build/hex/gleam/
+	sed 's|^verdictan_erlang = .*|verdictan_erlang = { path = "../erlang" }|' gleam/gleam.toml > .build/hex/gleam/gleam.toml
+	printf '%s\n' 'name = "verdictan_erlang"' 'version = "0.1.0"' 'target = "erlang"' > .build/hex/erlang/gleam.toml
+	cp -R erlang/src .build/hex/erlang/
+	cd .build/hex/gleam && gleam build
+	cp .build/hex/gleam/build/dev/erlang/verdictan_gleam/ebin/verdictan_gleam.app packaging/gleam/src/verdictan_gleam.app.src
+	mkdir -p .build/hex/export
+	cp -R gleam/src .build/hex/export/
+	sed '/^verdictan_erlang = /d' gleam/gleam.toml > .build/hex/export/gleam.toml
+	cd .build/hex/export && gleam export hex-tarball
+	tar -xOf .build/hex/export/build/verdictan_gleam-0.1.0.tar contents.tar.gz | tar -xzf - -C packaging/gleam src/verdictan.erl include/verdictan_Response.hrl
