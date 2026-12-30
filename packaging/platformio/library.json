@@ -1,6 +1,6 @@
 {
   "name": "Verdictan",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "C and C++ clients for the Verdictan gateway and API on native hosts with libcurl.",
   "keywords": ["verdictan", "gateway", "api"],
   "authors": [{"name": "Verdictan", "url": "https://verdictan.com/"}],
