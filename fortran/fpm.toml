@@ -3,7 +3,7 @@ version = "0.1.0"
 license = "MIT"
 author = "Verdictan"
 description = "Verdictan gateway and API client"
-homepage = "https://github.com/verdictan/sdk"
+homepage = "https://verdictan.com/docs/api/"
 
 [build]
 link = ["verdictan_http", "curl"]

@@ -32,3 +32,24 @@ sub models { shift->request('GET', 'models') }
 sub chat { shift->request('POST', 'chat/completions', @_) }
 sub responses { shift->request('POST', 'responses', @_) }
 1;
+
+=head1 NAME
+
+Verdictan - Perl client for the Verdictan gateway and control-plane API
+
+=head1 SYNOPSIS
+
+    use Verdictan;
+    my $api = Verdictan->new($ENV{VERDICTAN_API_URL}, $ENV{VERDICTAN_API_TOKEN});
+    my $agents = $api->agents();
+
+=head1 DESCRIPTION
+
+Use the L<Verdictan|https://verdictan.com/> control-plane API to list agents,
+gateways, teams and policies. Use a separate gateway client to list models
+and send requests.
+
+See the L<API documentation|https://verdictan.com/docs/api/> and the
+L<gateway setup guide|https://verdictan.com/docs/connect-your-application/>.
+
+=cut
