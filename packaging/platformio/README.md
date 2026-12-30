@@ -10,7 +10,7 @@ Use the C and C++ clients on native hosts with libcurl.
 ```ini
 [env:native]
 platform = native
-lib_deps = helloverdictan/Verdictan
+lib_deps = verdictan/Verdictan
 build_flags = -lcurl
 ```
 
