@@ -1,0 +1,19 @@
+#!/usr/bin/make -f
+include /usr/share/dpkg/architecture.mk
+include /usr/share/dpkg/buildflags.mk
+%:
+	dh $@
+override_dh_auto_build:
+	$(CC) $(CPPFLAGS) $(CFLAGS) -std=c11 -shared -fPIC c/verdictan.c c/bindings.c $(LDFLAGS) -Wl,-soname,libverdictan.so.0 -lcurl -o libverdictan.so.0
+	ln -sf libverdictan.so.0 libverdictan.so
+	sed 's|../c/verdictan.h|verdictan.h|' cpp/verdictan.hpp >verdictan.hpp
+override_dh_auto_test:
+	$(CXX) -std=c++11 -I. -Ic debian/smoke.cpp -L. -lverdictan -lcurl -o smoke
+	LD_LIBRARY_PATH=. ./smoke
+override_dh_auto_install:
+	install -Dm755 libverdictan.so.0 -t debian/libverdictan0/usr/lib/$(DEB_HOST_MULTIARCH)
+	install -d debian/libverdictan-dev/usr/lib/$(DEB_HOST_MULTIARCH)
+	ln -s libverdictan.so.0 debian/libverdictan-dev/usr/lib/$(DEB_HOST_MULTIARCH)/libverdictan.so
+	install -Dm644 c/verdictan.h verdictan.hpp -t debian/libverdictan-dev/usr/include
+override_dh_auto_clean:
+	rm -f libverdictan.so.0 libverdictan.so verdictan.hpp smoke
